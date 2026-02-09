@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Valentine Letter</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Aldrich&family=Pixelify+Sans:wght@400..700&display=swap" rel="stylesheet" />
+
+    <style>
+      body {
+          margin: 0;
+          height: 100svh;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          background-image: url("heart-bg.jpg");
+          background-size: cover;
+          font-family: "Pixelify Sans", sans-serif;
+          overflow: hidden;
+      }
+
+      /* Envelope Screen */
+      #envelope-container {
+          text-align: center;
+          cursor: pointer;
+      }
+
+      @keyframes pulse {
+          0% { transform: scale(1); }
+          50% { transform: scale(1.1); }
+          100% { transform: scale(1); }
+      }
+
+      #envelope {
+          width: 180px;
+          animation: pulse 1.5s infinite;
+      }
+
+      /* Letter Screen Container */
+      #letter-container {
+          display: none;
+          position: fixed;
+          inset: 0;
+          justify-content: center;
+          align-items: center;
+          z-index: 10;
+          padding: 20px;
+      }
+
+      /* Replaced window.png with CSS styling */
+      .letter-window {
+          width: 100%;
+          max-width: 340px;
+          background-color: #fff0f3; /* Soft pink background */
+          border: 4px solid #ff4d6d; /* Darker pink border */
+          border-radius: 20px;
+          box-shadow: 8px 8px 0px #ff4d6d; /* Retro shadow effect */
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+          padding: 30px 20px;
+          box-sizing: border-box;
+          
+          transform: scale(1.2);
+          opacity: 0;
+          transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.6s ease;
+      }
+
+      .letter-window.open {
+          transform: scale(1);
+          opacity: 1;
+      }
+
+      h1 { 
+          font-size: 26px; 
+          color: #ff4d6d;
+          margin: 0 0 15px 0; 
+      }
+
+      .cat {
+          width: 200px;
+          height: auto;
+          margin-bottom: 20px;
+          border-radius: 10px;
+      }
+
+      .buttons {
+          display: flex;
+          justify-content: center;
+          gap: 20px;
+          width: 100%;
+          height: 60px; /* Space for moving button */
+          position: relative;
+      }
+
+      .btn {
+          width: 100px;
+          height: auto;
+          cursor: pointer;
+          transition: transform 0.2s ease;
+      }
+
+      .no-btn {
+          transition: transform 0.3s ease;
+      }
+
+      /* Final Message Box */
+      .final-text {
+          font-size: 18px;
+          line-height: 1.4;
+          background-color: white;
+          border: 2px dashed #ff4d6d;
+          padding: 15px;
+          border-radius: 15px;
+          margin-top: 10px;
+          color: #ff4d6d;
+      }
+    </style>
+  </head>
+  <body>
+
+    <div id="envelope-container">
+      <img src="envelope.png" alt="Envelope" id="envelope" />
+      <p style="font-size: 18px; color: #ff4d6d; font-weight: bold;">♡ Click to Open ♡</p>
+    </div>
+
+    <div id="letter-container">
+      <div class="letter-window">
+        <h1 id="letter-title">Will you be my Valentine?</h1>
+        <img src="cat_heart.gif" class="cat" id="letter-cat" />
+        
+        <div class="buttons" id="letter-buttons">
+          <img src="yes.png" class="btn yes-btn" alt="Yes" />
+          <div class="no-wrapper">
+            <img src="no.png" class="btn no-btn" alt="No" />
+          </div>
+        </div>
+
+        <p id="final-text" class="final-text" style="display: none">
+          <strong>Date Details:</strong><br>
+          Meow Restaurant at 7pm.<br>
+          Dress fancy! ✨
+        </p>
+      </div>
+    </div>
+
+    <script>
+      const envelope = document.getElementById("envelope-container");
+      const letter = document.getElementById("letter-container");
+      const noBtn = document.querySelector(".no-btn");
+      const yesBtn = document.querySelector(".yes-btn");
+      const title = document.getElementById("letter-title");
+      const catImg = document.getElementById("letter-cat");
+      const buttons = document.getElementById("letter-buttons");
+      const finalText = document.getElementById("final-text");
+
+      envelope.addEventListener("click", () => {
+          envelope.style.display = "none";
+          letter.style.display = "flex";
+          setTimeout(() => {
+              document.querySelector(".letter-window").classList.add("open");
+          }, 50);
+      });
+
+      const moveButton = () => {
+          // Keep the button movement within a reasonable range so it doesn't leave the screen
+          const x = (Math.random() - 0.5) * 250;
+          const y = (Math.random() - 0.5) * 250;
+          noBtn.style.transform = `translate(${x}px, ${y}px)`;
+      };
+
+      noBtn.addEventListener("touchstart", (e) => {
+          e.preventDefault();
+          moveButton();
+      });
+      noBtn.addEventListener("mouseover", moveButton);
+
+      yesBtn.addEventListener("click", () => {
+          title.textContent = "Yippeeee!";
+          catImg.src = "cat_dance.gif";
+          buttons.style.display = "none";
+          finalText.style.display = "block";
+      });
+    </script>
+  </body>
+</html>
